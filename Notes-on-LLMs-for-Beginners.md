@@ -16,6 +16,8 @@ That later. I have a need to write about LLMs first.
 
 - When the conversation gets long --- more than 10 messages --- summarise the chat and copy into a new chat session. It's all about keeping the chat history short in the name of saving tokens.
 
+- Use /compact while the cache is still hot, ideally after completing a phase in the plan.
+
 - Don't use /compact if the cache is cold. Start a new chat instead. The compact skill will chew up half your token usage limit on a cold cache.
 
 # What is a Large Language Model?
