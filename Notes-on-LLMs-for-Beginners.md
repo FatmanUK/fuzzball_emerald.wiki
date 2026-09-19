@@ -6,7 +6,15 @@ That later. I have a need to write about LLMs first.
 
 - Always be working off a plan. If the LLM is asking for guidance every five minutes, you need a new plan. If it can work by itself for an hour, that'll cut down token usage from feeding the context window into the model.
 
+- If you can't use a plan, at least merge all your prompts into one. Don't peck at the project with tiny changes. Remember, the context window is loaded *every time*.
+
+- Don't "keyhole" the LLM. This might seem obvious, but the LLM will make better predictions if it can see the whole project and its long-term goals, rather than just "fix the bug in this code".
+
 - Use complex models (eg. Opus) to make plans, then drop to simpler models (eg. Sonnet) for actual work. Make use of the agent Plan mode to gate this.
+
+- Edit the past rather than course-correcting. If you get an incorrect response, don't say "no, I meant..." or "nope, try again". Instead, edit your past prompt to reframe the problem and regenerate. You don't get tokens refunded, but you don't needlessly extend the chat history either.
+
+- When the conversation gets long --- more than 10 messages --- summarise the chat and copy into a new chat session. It's all about keeping the chat history short in the name of saving tokens.
 
 
 
