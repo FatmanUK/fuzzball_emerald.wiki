@@ -38,7 +38,7 @@ The agent is the service wrapper around the model. It's the "memory-brain" or st
 
 The context window is a variable-sized data block with a maximum size. This is what the agent gives to the model. It contains skills, memories, files and prompts.
 
-The agent maintains the context window.
+The agent maintains the context window during the conversation. It can grow and shrink. Smaller is better (from a token cost perspective).
 
 ### Plan
 
