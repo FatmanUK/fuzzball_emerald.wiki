@@ -2,6 +2,14 @@
 
 That later. I have a need to write about LLMs first.
 
+# Token-Saving Tips
+
+- Always be working off a plan. If the LLM is asking for guidance every five minutes, you need a new plan. If it can work by itself for an hour, that'll cut down token usage from feeding the context window into the model.
+
+- Use complex models (eg. Opus) to make plans, then drop to simpler models (eg. Sonnet) for actual work. Make use of the agent Plan mode to gate this.
+
+
+
 # What is a Large Language Model?
 
 It's a super-complicated multi-dimensional Markov chain. It's a souped-up version of a spellchecker, or predictive text. Ever start a text message and just keep hitting the second suggested word? Same thing. but automatic. And mind-blowing.
