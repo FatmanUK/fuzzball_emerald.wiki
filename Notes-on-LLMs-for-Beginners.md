@@ -10,10 +10,20 @@ It's a super-complicated multi-dimensional Markov chain. It's a souped-up versio
 
 You ask the model a question and it predicts the most likely correct answer.
 
-The model is the "brain" or "CPU" of the AI. It has no internal state. All relevant data must be fed in fresh every time. This is why it's important to trim down chat conversations to reduce token cost.
+The model is the "thinking-brain" or "CPU" of the AI. It has no internal state. All relevant data must be fed in fresh every time. This is why it's important to trim down chat conversations to reduce token cost.
 
 More complicated models chew through more tokens (as they think more deeply), so it's also important to choose the right model for a particular job to limit token cost.
 
 ## Agents
 
-The agent is the service wrapper around the model. You can deal with a model directly, but an agent makes it easier to manage. An agent stores "memories" (lessons learned) and "skills" (processes which are repeated but only inserted into the model when required).
+The agent is the service wrapper around the model. It's the "memory-brain" or storage layer. You can deal with a model directly, but an agent makes it easier to manage. An agent stores "memories" (lessons learned) and "skills" (processes which are repeated but only inserted into the model when required) and feeds them into the model along with the prompt.
+
+### Context Window
+
+The context window is a variable-sized data block with a maximum size. This is what the agent gives to the model. It contains skills, memories, files and prompts.
+
+The agent maintains the context window.
+
+### Plan
+
+Agents have a planning mode. This allows the model to sketch out a plan for work without doing any real thinking. It saves tokens because it reduces the amount of interaction with the model. Every interaction with the model loads the context window, which needlessly wastes tokens. Also, it's less annoying if it doesn't have to ask what to do every five minutes. You'll get more think per click.
